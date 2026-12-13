@@ -55,5 +55,27 @@ SQL server, user, password, API keys and so on are entered there; **none are in 
 ## Status
 Version 2.6.0. Work in progress, shared as is.
 
+## Third-party libraries
+The source of this project is MIT. The libraries it uses are installed separately (not included here) and keep their own
+licences. As far as I could check, and **please verify before you distribute a compiled firmware**:
+
+| Library | Licence |
+|---|---|
+| ArduinoJson, DHT sensor library, TelnetSpy, WiFiManager | MIT |
+| Adafruit AHTX0 / BMP085 / BMP280 | BSD |
+| Adafruit Unified Sensor | Apache 2.0 |
+| MD_MAX72XX, MD_Parola | LGPL 2.1 |
+| Time, Arduino-ESP32 core | LGPL 2.1 |
+| MySQL Connector Arduino | GPL 2 (as published by its author) |
+| ArduinoFTPClient (pschatzmann) | GPL 3 |
+| Dusk2Dawn, ESPhash | no licence found: check with the author |
+
+Notes:
+- A compiled firmware contains these libraries, so its licence is more than MIT. The GPL libraries (MySQL Connector,
+  ArduinoFTPClient) matter most: GPL 2 and GPL 3 are not compatible with each other, so do not publish ready-made binaries
+  without sorting this out. Building the firmware yourself from this source is not affected.
+- The font tables (`Parola_Fonts_data.h`, `Woeper_Fonts.h`, `Segments_Font.h`) use the data format of the MD_MAX72XX
+  example fonts. If you reuse them, treat them as possibly LGPL 2.1.
+
 ## Licence
 MIT, see [LICENSE](LICENSE).

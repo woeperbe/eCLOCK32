@@ -43,3 +43,6 @@ SQL server, user, password, API keys and so on are entered there; **none are in 
 
 ## Status
 Version 2.6.0. Work in progress, shared as is.
+
+## Licence
+MIT, see [LICENSE](LICENSE).

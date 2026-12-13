@@ -4369,38 +4369,8 @@ static bool writeToSQL(bool mode, bool extended, bool nominmax, bool dominmax)
 *******************************************************************************************************
 */
 void SendConfigToSQL(void) {
-	StageScope stage(STG_SQL);
-
-	if (Debug(D_WRITESQL)) TELNET.println(F("Reporting of update to SQL"));
-	char REPORT_DATA[] = "INSERT INTO woeper.updates (time,hostname,title,ssid,pwd,version,ip,gw,dns) VALUES ('%s','%s','%s','%s','%s','%s','%s','%s','%s')";
-	char query[512];
-	char ver[8];
-	char ipa[16];
-	char ipg[16];
-	char ipd[16];
-	char updtime[40];
-	IPAddress sql_server;
-	bool writeok = false;
-
-	WiFi.hostByName(EEP.sqlserver, sql_server);
-	if (conn.connect(sql_server, 3306, EEP.sqluser, EEP.sqlpswd, NULL)) {
-		if (Debug(D_WRITESQL)) TELNET.println(F("Connection opened to MySQL"));
-		delay(500);
-		MySQL_Cursor* cur_mem = new MySQL_Cursor(&conn);
-		snprintf(ver, sizeof(ver), "%d.%d.%d", MAJOR_VERSION, MINOR_VERSION, PATCH_VERSION);
-		strcpy(ipa, WiFi.localIP().toString().c_str());
-		strcpy(ipg, WiFi.gatewayIP().toString().c_str());
-		strcpy(ipd, WiFi.dnsIP(0).toString().c_str());
-		snprintf(updtime, sizeof(updtime), "%04d-%02d-%02d %02d:%02d:%02d", year(EEP.lastupdate), month(EEP.lastupdate), day(EEP.lastupdate), hour(EEP.lastupdate), minute(EEP.lastupdate), second(EEP.lastupdate));
-		snprintf(query, sizeof(query), REPORT_DATA, updtime, Hostname, EEP.description, SavedSSID, SavedPWD, ver, ipa, ipg, ipd);
-		writeok = cur_mem->execute(query);
-		if (Debug(D_WRITESQL)) TELNET.printf("Write data %s.\r\n", writeok ? "successful" : "failed");
-		delete cur_mem;
-	}
-	else {
-		if (Debug(D_WRITESQL)) TELNET.println(F("Connection failed."));
-	};
-	conn.close();
+	/* The author's own builds report an update (host name, Wi-Fi name and password, addresses) to a private SQL table.
+	   That is left out of the public source on purpose: a clock must never send its Wi-Fi password anywhere. */
 }
 
 

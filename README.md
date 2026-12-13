@@ -6,6 +6,17 @@ humidity (and pressure), a built-in web setup page, live display emulation, SQL 
 
 Companion apps (Android and iOS) read the clock's own setup page and show its live display.
 
+## What it looks like
+These are drawn illustrations, not photos or screenshots.
+
+<p>
+<img src="docs/display.png" alt="The LED display showing the time, the temperature and the humidity" width="46%">
+<img src="docs/app.png" alt="The Android app showing the clock" width="26%">
+</p>
+
+The clock shows the time, then scrolls through the temperature, humidity and the other readings you switch on.
+The Android and iOS apps show the same display live, with the 24 hour chart and today's and all-time minimum and maximum.
+
 ## Wiring
 ![eClock32 wiring diagram](docs/schematic.png)
 

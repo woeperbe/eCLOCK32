@@ -6,6 +6,21 @@ humidity (and pressure), a built-in web setup page, live display emulation, SQL 
 
 Companion apps (Android and iOS) read the clock's own setup page and show its live display.
 
+## Wiring
+![eClock32 wiring diagram](docs/schematic.png)
+
+| Part | ESP32 pin |
+|---|---|
+| MAX7219 matrix DIN | GPIO27 |
+| MAX7219 matrix CS / LOAD | GPIO26 |
+| MAX7219 matrix CLK | GPIO25 |
+| I2C SDA (AHT10 / AHT20, BMP180 / BMP280) | GPIO21 |
+| I2C SCL | GPIO22 |
+| AM2302 / DHT22 data (alternative sensor) | GPIO23 |
+
+The matrix is four 8x8 FC16 modules in a row (32 x 8 dots) and runs on 5 V. The sensors run on 3.3 V.
+Vector version: [docs/schematic.svg](docs/schematic.svg).
+
 ## Build
 - Arduino IDE 2 or `arduino-cli` with the ESP32 core (Arduino-ESP32 3.x).
 - Board: ESP32 Dev Module, 4 MB flash, partition scheme *Minimal SPIFFS*, 240 MHz.

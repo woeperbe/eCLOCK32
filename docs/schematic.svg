@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" font-family="DejaVu Sans, Arial, sans-serif">
+<rect width="1200" height="760" fill="#ffffff"/>
+<text x="600" y="40" text-anchor="middle" font-size="26" font-weight="bold" fill="#111">eClock32 wiring diagram</text>
+<text x="600" y="64" text-anchor="middle" font-size="13" fill="#555">Pins as defined in eClock32Claude.ino (DATAPIN 27, LATCHPIN 26, CLOCKPIN 25, SENSOR_DATA 23, SDA 21, SCL 22)</text>
+
+<!-- ESP32 -->
+<rect x="440" y="110" width="200" height="460" rx="10" fill="#1f3a5f" stroke="#0d1f36" stroke-width="3"/>
+<text x="540" y="172" text-anchor="middle" font-size="20" font-weight="bold" fill="#fff">ESP32</text>
+<text x="540" y="192" text-anchor="middle" font-size="12" fill="#cfe0f5">Dev Module (4 MB)</text>
+<rect x="500" y="110" width="80" height="26" fill="#9aa7b5" stroke="#0d1f36"/>
+<text x="540" y="128" text-anchor="middle" font-size="11" fill="#111">USB</text>
+<g font-size="14" fill="#fff">
+<text x="455" y="250">GPIO27</text><text x="455" y="300">GPIO26</text><text x="455" y="350">GPIO25</text>
+<text x="625" y="430" text-anchor="end">GPIO23</text>
+<text x="625" y="250" text-anchor="end">GPIO21 (SDA)</text><text x="625" y="300" text-anchor="end">GPIO22 (SCL)</text>
+<text x="455" y="520">5V / VIN</text><text x="625" y="520" text-anchor="end">3V3</text><text x="540" y="552" text-anchor="middle">GND</text>
+</g>
+<g fill="#222">
+<circle cx="440" cy="245" r="6"/><circle cx="440" cy="295" r="6"/><circle cx="440" cy="345" r="6"/><circle cx="640" cy="425" r="6"/>
+<circle cx="640" cy="245" r="6"/><circle cx="640" cy="295" r="6"/>
+<circle cx="440" cy="515" r="6"/><circle cx="640" cy="515" r="6"/><circle cx="540" cy="570" r="6"/>
+</g>
+
+<!-- LED matrix -->
+<rect x="40" y="170" width="260" height="260" rx="8" fill="#2b2b2b" stroke="#000" stroke-width="3"/>
+<text x="170" y="198" text-anchor="middle" font-size="17" font-weight="bold" fill="#fff">MAX7219 LED matrix</text>
+<text x="170" y="218" text-anchor="middle" font-size="12" fill="#ddd">4 x 8x8 modules (FC16), 32 x 8 dots</text>
+<circle cx="70" cy="255" r="8" fill="#ff8a00"/><circle cx="96" cy="255" r="8" fill="#ff8a00"/><circle cx="122" cy="255" r="8" fill="#ff8a00"/><circle cx="148" cy="255" r="8" fill="#ff8a00"/><circle cx="174" cy="255" r="8" fill="#ff8a00"/><circle cx="70" cy="281" r="8" fill="#5a3a10"/><circle cx="96" cy="281" r="8" fill="#5a3a10"/><circle cx="122" cy="281" r="8" fill="#5a3a10"/><circle cx="148" cy="281" r="8" fill="#5a3a10"/><circle cx="174" cy="281" r="8" fill="#5a3a10"/><circle cx="70" cy="307" r="8" fill="#ff8a00"/><circle cx="96" cy="307" r="8" fill="#ff8a00"/><circle cx="122" cy="307" r="8" fill="#ff8a00"/><circle cx="148" cy="307" r="8" fill="#ff8a00"/><circle cx="174" cy="307" r="8" fill="#ff8a00"/>
+<g font-size="14" fill="#fff"><text x="285" y="250" text-anchor="end">DIN</text><text x="285" y="300" text-anchor="end">CS / LOAD</text><text x="285" y="350" text-anchor="end">CLK</text>
+<text x="285" y="385" text-anchor="end">VCC</text><text x="285" y="410" text-anchor="end">GND</text></g>
+<g fill="#222"><circle cx="300" cy="245" r="6"/><circle cx="300" cy="295" r="6"/><circle cx="300" cy="345" r="6"/><circle cx="300" cy="380" r="6"/><circle cx="300" cy="405" r="6"/></g>
+
+<!-- wires matrix -->
+<g fill="none" stroke-width="3">
+<path d="M300 245 H440" stroke="#d33"/><path d="M300 295 H440" stroke="#2a8"/><path d="M300 345 H440" stroke="#27c"/>
+</g>
+<g font-size="12" fill="#333"><text x="370" y="238" text-anchor="middle">DIN</text><text x="370" y="288" text-anchor="middle">CS</text><text x="370" y="338" text-anchor="middle">CLK</text></g>
+<path d="M300 380 H370 V515 H440 M370 515 V585 H300" fill="none" stroke="#e22" stroke-width="3"/><circle cx="370" cy="515" r="4" fill="#e22"/>
+<path d="M300 405 H350 V620 H540 V570 M350 612 V620" fill="none" stroke="#111" stroke-width="3"/>
+<text x="372" y="500" font-size="12" fill="#c00">5V</text>
+
+<!-- sensors on I2C -->
+<rect x="820" y="170" width="300" height="86" rx="8" fill="#e8f1ff" stroke="#1f3a5f" stroke-width="2"/>
+<text x="970" y="196" text-anchor="middle" font-size="16" font-weight="bold" fill="#111">AHT10 / AHT20</text>
+<text x="970" y="216" text-anchor="middle" font-size="12" fill="#333">temperature + humidity (I2C)</text>
+<text x="970" y="236" text-anchor="middle" font-size="12" fill="#333">VCC 3V3, GND, SDA, SCL</text>
+<rect x="820" y="275" width="300" height="86" rx="8" fill="#e8f1ff" stroke="#1f3a5f" stroke-width="2"/>
+<text x="970" y="301" text-anchor="middle" font-size="16" font-weight="bold" fill="#111">BMP180 / BMP280 (optional)</text>
+<text x="970" y="321" text-anchor="middle" font-size="12" fill="#333">air pressure (I2C)</text>
+<text x="970" y="341" text-anchor="middle" font-size="12" fill="#333">VCC 3V3, GND, SDA, SCL</text>
+<!-- I2C bus -->
+<path d="M640 245 H760 M760 205 V310 M760 205 H820 M760 310 H820" fill="none" stroke="#e90" stroke-width="3"/>
+<path d="M640 295 H740 M740 225 V330 M740 225 H820 M740 330 H820" fill="none" stroke="#852" stroke-width="3"/>
+<circle cx="760" cy="245" r="4" fill="#e90"/><circle cx="740" cy="295" r="4" fill="#852"/>
+<text x="690" y="237" text-anchor="middle" font-size="12" fill="#c70">SDA</text>
+<text x="690" y="287" text-anchor="middle" font-size="12" fill="#852">SCL</text>
+<!-- AM2302 -->
+<rect x="820" y="410" width="300" height="100" rx="8" fill="#fff4e0" stroke="#7a4b00" stroke-width="2"/>
+<text x="970" y="436" text-anchor="middle" font-size="16" font-weight="bold" fill="#111">AM2302 / DHT22 (alternative)</text>
+<text x="970" y="458" text-anchor="middle" font-size="12" fill="#333">temperature + humidity, one wire</text>
+<text x="970" y="478" text-anchor="middle" font-size="12" fill="#333">VCC 3V3, GND, DATA (needs a pull-up</text>
+<text x="970" y="494" text-anchor="middle" font-size="12" fill="#333">resistor of about 10k to 3V3 on bare parts)</text>
+<path d="M640 425 H820" fill="none" stroke="#a0a" stroke-width="3"/>
+<text x="700" y="418" text-anchor="middle" font-size="12" fill="#a0a">GPIO23 (DATA)</text>
+
+<!-- power -->
+<rect x="40" y="540" width="260" height="90" rx="8" fill="#fff0f0" stroke="#900" stroke-width="2"/>
+<text x="170" y="570" text-anchor="middle" font-size="16" font-weight="bold" fill="#111">5 V supply (USB or adapter)</text>
+<text x="170" y="592" text-anchor="middle" font-size="12" fill="#333">feeds the ESP32 (VIN) and the matrix;</text>
+<text x="170" y="610" text-anchor="middle" font-size="12" fill="#333">use a supply that can deliver 1 A or more</text>
+<path d="M300 612 H350" fill="none" stroke="#111" stroke-width="3"/>
+
+<!-- 3V3 -->
+<path d="M640 515 H800 M800 245 V515 M800 245 H820 M800 350 H820 M800 480 H820" fill="none" stroke="#c60" stroke-width="2.5" stroke-dasharray="4 3"/>
+<circle cx="800" cy="350" r="4" fill="#c60"/><circle cx="800" cy="480" r="4" fill="#c60"/>
+<text x="680" y="540" font-size="12" fill="#c60">3V3 to the sensors</text>
+<text x="1160" y="560" text-anchor="end" font-size="12" fill="#333">The sensors' GND pins go to the same ground as everything else.</text>
+<text x="1160" y="578" text-anchor="end" font-size="12" fill="#333">All grounds (ESP32, matrix, sensors, supply) are joined together.</text>
+
+<!-- legend -->
+<rect x="40" y="690" width="1120" height="52" rx="6" fill="#f4f4f4" stroke="#bbb"/>
+<g font-size="12" fill="#333">
+<text x="60" y="712">Red: 5 V    Black: GND    Orange dashed: 3.3 V    Yellow / brown: I2C SDA / SCL    Red / green / blue to the matrix: DIN / CS / CLK</text>
+<text x="60" y="730">Only one humidity sensor type is fitted: AHT10/AHT20 on I2C, or AM2302 on GPIO23. The BMP pressure sensor is optional and shares the I2C bus.</text>
+</g>
+</svg>

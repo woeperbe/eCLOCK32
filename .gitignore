@@ -1,0 +1,10 @@
+obj/
+bin/
+build/
+__vm/
+.vs/
+*.user
+*.bak
+*.zip
+License_secret.h
+make_license.py

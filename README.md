@@ -1,0 +1,30 @@
+# eClock32
+
+Firmware for the **eClock32**: an ESP32 clock on a 32 x 8 LED matrix (MAX7219 modules) with temperature and
+humidity (and pressure), a built-in web setup page, live display emulation, SQL logging, price tickers
+(Brent oil, gold, electricity), optional P1 meter support, Pushover notifications and cloud backup of the settings.
+
+Companion apps (Android and iOS) read the clock's own setup page and show its live display.
+
+## Build
+- Arduino IDE 2 or `arduino-cli` with the ESP32 core (Arduino-ESP32 3.x).
+- Board: ESP32 Dev Module, 4 MB flash, partition scheme *Minimal SPIFFS*, 240 MHz.
+- `build.cmd` shows the `arduino-cli` command line.
+- Libraries (Library Manager; list taken from the #includes, check the names): Adafruit AHTX0, Adafruit BMP085, Adafruit BMP280, Adafruit Unified Sensor,
+  ArduinoFTPClient, ArduinoJson 7, DHT sensor library, Dusk2Dawn, ESPhash, MD_MAX72XX, MD_Parola, MySQL Connector Arduino,
+  TelnetSpy, Time, WiFiManager.
+- Open `eClock32Claude.ino`. The other files in the folder are part of the sketch.
+
+## First start
+The clock opens a Wi-Fi access point (WiFiManager) to pick your network, then its setup page is at `http://<clock>/`.
+SQL server, user, password, API keys and so on are entered there; **none are in this repository**.
+
+## Things to set before you build for yourself
+- `License.h`: `LICENSE_SECRET` is a placeholder. The P1 meter code needs a license key made from your own secret.
+- `SetSpecificNodeParameters()` (end of the .ino): per-clock overrides by host name, empty here.
+- The firmware still contains the author's server names for updates (`update.woeper.be`), the optional relay
+  (`erelay.woeper.be`) and a web icon. Replace them if you run your own, and switch off the automatic updates
+  on the setup page if you do not want to use the author's server.
+
+## Status
+Version 2.6.0. Work in progress, shared as is.
